@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agronegócio Pro</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      background-color: #f4f6f9;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background-color: #003366; /* azul escuro */
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: bold;
+      z-index: 1000;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      width: 220px;
+      height: 100%;
+      background-color: #111; /* preto */
+      color: #fff;
+      padding-top: 20px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .sidebar ul li {
+      padding: 15px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .sidebar ul li:hover {
+      background-color: #003366;
+    }
+
+    main {
+      margin-top: 60px;
+      margin-left: 220px;
+      padding: 20px;
+      flex: 1;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #003366;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    table th, table td {
+      padding: 10px;
+      border: 1px solid #ddd;
+      text-align: left;
+    }
+
+    table th {
+      background-color: #003366;
+      color: #fff;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      margin: 5px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-green {
+      background-color: #2e8b57;
+      color: white;
+    }
+    .btn-green:hover { background-color: #246b44; }
+
+    .btn-blue {
+      background-color: #0077cc;
+      color: white;
+    }
+    .btn-blue:hover { background-color: #005fa3; }
+
+    .btn-red {
+      background-color: #cc0000;
+      color: white;
+    }
+    .btn-red:hover { background-color: #990000; }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      width: 400px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .modal-content h3 {
+      margin-bottom: 15px;
+      color: #003366;
+    }
+
+    .modal-content input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>Agronegócio Pro</header>
+
+  <nav class="sidebar">
+    <ul>
+      <li onclick="showSection('dashboard')">🏠 Dashboard</li>
+      <li onclick="showSection('estoque')">📦 Estoque</li>
+      <li onclick="showSection('fornecedores')">🤝 Fornecedores</li>
+      <li onclick="showSection('pedidos')">📝 Pedidos</li>
+      <li onclick="showSection('relatorios')">📊 Relatórios</li>
+      <li onclick="showSection('config')">⚙️ Configurações</li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- Dashboard -->
+    <section id="dashboard" class="card">
+      <h2>Dashboard</h2>
+      <p>Visão geral do sistema, com estatísticas e gráficos.</p>
+    </section>
+
+    <!-- Estoque -->
+    <section id="estoque" class="card" style="display:none;">
+      <h2>Gestão de Estoque</h2>
+      <button class="btn btn-green" onclick="openModal('produtoModal')">+ Novo Produto</button>
+      <table id="tabelaEstoque">
+        <thead>
+          <tr>
+            <th>Produto</th>
+            <th>Quantidade</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Fornecedores -->
+    <section id="fornecedores" class="card" style="display:none;">
+      <h2>Gestão de Fornecedores</h2>
+      <button class="btn btn-green" onclick="openModal('fornecedorModal')">+ Novo Fornecedor</button>
+      <table id="tabelaFornecedores">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Contato</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Pedidos -->
+    <section id="pedidos" class="card" style="display:none;">
+      <h2>Gestão de Pedidos</h2>
+      <button class="btn btn-green" onclick="openModal('pedidoModal')">+ Novo Pedido</button>
+      <table id="tabelaPedidos">
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>Produto</th>
+            <th>Quantidade</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Relatórios -->
+    <section id="relatorios" class="card" style="display:none;">
+      <h2>Relatórios</h2>
+      <p>Aqui futuramente gráficos e relatórios detalhados.</p>
+    </section>
+
+    <!-- Configurações -->
+    <section id="config" class="card" style="display:none;">
+      <h2>Configurações</h2>
+      <p>Opções de personalização da empresa.</p>
+    </section>
+  </main>
+
+  <!-- Modais -->
+  <div id="produtoModal" class="modal">
+    <div class="modal-content">
+      <h3>Novo Produto</h3>
+      <input type="text" id="produtoNome" placeholder="Nome do Produto">
+      <input type="number" id="produtoQtd" placeholder="Quantidade">
+      <button class="btn btn-green" onclick="adicionarProduto()">Salvar</button>
+      <button class="btn btn-red" onclick="closeModal('produtoModal')">Cancelar</button>
+    </div>
+  </div>
+
+  <div id="fornecedorModal" class="modal">
+    <div class="modal-content">
+      <h3>Novo Fornecedor</h3>
+      <input type="text" id="fornecedorNome" placeholder="Nome do Fornecedor">
+      <input type="text" id="fornecedorContato" placeholder="Contato">
+      <button class="btn btn-green" onclick="adicionarFornecedor()">Salvar</button>
+      <button class="btn btn-red" onclick="closeModal('fornecedorModal')">Cancelar</button>
+    </div>
+  </div>
+
+  <div id="pedidoModal" class="modal">
+    <div class="modal-content">
+      <h3>Novo Pedido</h3>
+      <input type="text" id="pedidoCliente" placeholder="Cliente">
+      <input type="text" id="pedidoProduto" placeholder="Produto">
+      <input type="number" id="pedidoQtd" placeholder="Quantidade">
+      <button class="btn btn-green" onclick="adicionarPedido()">Salvar</button>
+      <button class="btn btn-red" onclick="closeModal('pedidoModal')">Cancelar</button>
+    </div>
+  </div>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('main section').forEach(s => s.style.display = 'none');
+      document.getElementById(id).style.display = 'block';
+    }
+
+    function openModal(id) {
+      document.getElementById(id).style.display = 'flex';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    // Funções de Estoque
+    function adicionarProduto() {
+      const nome = document.getElementById('produtoNome').value;
+      const qtd = document.getElementById('produtoQtd').value;
+      if (!nome || !qtd) return;
+      const tbody = document.querySelector('#tabelaEstoque tbody');
+      const row = `<tr><td>${nome}</td><td>${qtd}</td><td><button class='btn btn-red' onclick='this.closest("tr").remove()'>Excluir</button></td></tr>`;
+      tbody.innerHTML += row;
+      closeModal('produtoModal');
+    }
+
+    function adicionarFornecedor() {
+      const nome = document.getElementById('fornecedorNome').value;
+      const contato = document.getElementById('fornecedorContato').value;
+      if (!nome || !contato) return;
+      const tbody = document.querySelector('#tabelaFornecedores tbody');
+      const row = `<tr><td>${nome}</td><td>${contato}</td><td><button class='btn btn-red' onclick='this.closest("tr").remove()'>Excluir</button></td></tr>`;
+      tbody.innerHTML += row;
+      closeModal('fornecedorModal');
+    }
+
+    function adicionarPedido() {
+      const cliente = document.getElementById('pedidoCliente').value;
+      const produto = document.getElementById('pedidoProduto').value;
+      const qtd = document.getElementById('pedidoQtd').value;
+      if (!cliente || !produto || !qtd) return;
+      const tbody = document.querySelector('#tabelaPedidos tbody');
+      const row = `<tr><td>${cliente}</td><td>${produto}</td><td>${qtd}</td><td><button class='btn btn-red' onclick='this.closest("tr").remove()'>Excluir</button></td></tr>`;
+      tbody.innerHTML += row;
+      closeModal('pedidoModal');
+    }
+  </script>
+</body>
+</html>
